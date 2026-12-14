@@ -1,0 +1,20 @@
+{
+  "title": "Neon scene style: QR ordering rush hour",
+  "style": "neon", "voice": "hm_omega", "lang": "hi",
+  "hook": "LOSING ORDERS?",
+  "caption": "Peak hour mein order chhoot jaata hai? Table pe ek QR, order seedha admin page par. Waiter bulana ho toh ek button. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nSample data used in the demo.\nFree demo ke liye WhatsApp karo: 99031 33664",
+  "hashtags": ["#kolkata", "#restaurantowner", "#qrmenu", "#restaurantbusiness", "#laynorthstudios"],
+  "beats": [
+    {"scene": "RUSH HOUR", "theme": [255, 64, 110], "kind": "notify", "heading": "LOSING ORDERS?", "min_dur": 6.0,
+     "text": "पीक आवर में वेटर बिज़ी, ऑर्डर छूट गया। कस्टमर चला गया।", "sub": "Peak hour mein waiter busy, order chhoot gaya. Customer chala gaya.",
+     "cards": [{"pill": "9:42 PM  Unread", "big": "Order bhool gaya", "small": "Waiter busy tha"}, {"pill": "Table 7", "big": "Customer chala gaya", "small": "Slow service = loss"}], "warn": true},
+    {"scene": "TABLE PE QR", "theme": [255, 184, 0], "kind": "table", "heading": "Scan karo, order do", "min_dur": 6.0,
+     "text": "टेबल पर एक क्यू आर। कस्टमर खुद स्कैन करके ऑर्डर देता है।", "sub": "Table pe ek QR. Customer khud scan karke order deta hai."},
+    {"scene": "ORDER SEEDHA ADMIN PAGE", "theme": [0, 224, 255], "kind": "flow", "heading": "Live order status", "min_dur": 6.0,
+     "text": "ऑर्डर सीधा आपके एडमिन पेज पर। वेटर बुलाना हो तो एक बटन।", "sub": "Order seedha aapke admin page par. Waiter bulana ho toh ek button.",
+     "nodes": ["Customer scan", "Order bheja", "Admin page"], "bar": "LIVE ORDER STATUS (SAMPLE)"},
+    {"scene": "HUM BANATE HAIN", "theme": [160, 90, 255], "kind": "stack", "heading": "Aapke liye, done for you", "min_dur": 6.0,
+     "text": "हम बनाते हैं। आप चलाते हो। फ्री डेमो के लिए व्हाट्सऐप करो।", "sub": "Hum banate hain. Aap chalate ho. Free demo ke liye WhatsApp karo.",
+     "items": [["Website", "Fast, mobile-first"], ["QR Ordering", "Table se seedha order"], ["Ordering App", "Apna Android app"], ["Meta & Google Ads", "Enquiry seedha WhatsApp"]]}
+  ]
+}

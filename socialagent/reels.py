@@ -184,8 +184,8 @@ def render(spec_path, kokoro=None):
         from kokoro_onnx import Kokoro
         kokoro = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
     for b in spec["beats"]:
-        onscreen = json.dumps([b.get(k) for k in ("cap", "sub", "items", "bubbles", "lines", "stat", "hl", "sub")], ensure_ascii=False)
-        if DEVANAGARI.search(onscreen): raise ValueError(f"Devanagari on screen in beat {b.get('cap')!r}: use Roman Hinglish")
+        onscreen = json.dumps({k: v for k, v in b.items() if k != "text"}, ensure_ascii=False)
+        if DEVANAGARI.search(onscreen): raise ValueError(f"Devanagari on screen in beat {b.get('cap') or b.get('scene')!r}: use Roman Hinglish")
     voice, lang = spec.get("voice", "hm_omega"), spec.get("lang", "hi")
     beats, t = [], 0.0
     for b in spec["beats"]:
@@ -206,7 +206,15 @@ def render(spec_path, kokoro=None):
         "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast",
         "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(mp4)], stdin=subprocess.PIPE)
     for fr in range(int(total * FPS)):
-        tt = fr / FPS; img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
+        tt = fr / FPS
+        if spec.get("style") == "neon":
+            from . import neon
+            idx = next((i for i, (_, _, t0, dur) in enumerate(beats) if t0 <= tt < t0 + dur), len(beats) - 1)
+            b, a, t0, dur = beats[idx]
+            img = neon.draw_scene(b, idx, len(beats), tt - t0, dur, len(a) / 24000, tt, total)
+            d = ImageDraw.Draw(img); d.rectangle([0, H - 14, int(W * tt / total), H], fill=tuple(b["theme"]))
+            ff.stdin.write(img.tobytes()); continue
+        img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
         for b, _, t0, dur in beats:
             if t0 <= tt < t0 + dur: draw_beat(d, b, tt - t0, dur); break
         d.rectangle([0, H - 14, int(W * tt / total), H], fill=ACC)  # progress bar

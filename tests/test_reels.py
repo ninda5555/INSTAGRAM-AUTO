@@ -16,12 +16,12 @@ BEATS = [
 ]
 
 
-def outside_safe(img):
+def outside_safe(img, tol=0):
     x0, y0, x1, y1 = reels.SAFE; bad = 0
-    px = img.load()
+    px = img.load(); bg = img.getpixel((5, 5))
     for y in range(reels.H - 20):  # progress bar lives in the last 14px
         for x in range(0, reels.W, 2):
-            if not (x0 <= x <= x1 and y0 <= y <= y1) and px[x, y] != reels.BG: bad += 1
+            if not (x0 <= x <= x1 and y0 <= y <= y1) and max(abs(a - b) for a, b in zip(px[x, y], bg)) > tol: bad += 1
     return bad
 
 
@@ -46,6 +46,17 @@ class TestReels(unittest.TestCase):
     def test_subtitle_inside_safe_zone_and_roman(self):
         d = ImageDraw.Draw(Image.new("RGB", (reels.W, reels.H), reels.BG))
         reels.draw_sub(d, "Menu, daam, order, address. Sab ek jagah. Ab ek link bhejo na bhaiya.")
+
+
+class TestNeon(unittest.TestCase):
+    def test_neon_scenes_inside_safe_zone(self):
+        import json
+        from socialagent import neon
+        spec = json.loads(Path("reels/2026-12-19-neon-qr-rush-hour.json").read_text(encoding="utf-8"))
+        for i, b in enumerate(spec["beats"]):
+            for t in (0.5, 2.5, 5.0):
+                img = neon.draw_scene(b, i, len(spec["beats"]), t, 6.0, 5.0, t + 6 * i, 24.0)
+                self.assertEqual(outside_safe(img, tol=14), 0, f"scene {b['scene']} at {t}s draws outside the safe zone")
 
 
 class TestClipEdit(unittest.TestCase):

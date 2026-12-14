@@ -2,6 +2,8 @@
 Rules: brand.md. Knocklane only "Coming soon", only for appointment businesses. No prices, offers, results or client names. Every reel: Roman subtitles, safe zone, under 30 s, CTA.
 Status: made = draft in BrightBean awaiting approval; plan = the weekly run makes it.
 
+- Sat 19 Dec: neon QR rush-hour reel (draft 4e6fdd05), reference-video style.
+
 ## Week 0: Tue 15 - Sat 19 Dec
 | Day | Segment | Pillar | Reel | Status |
 |---|---|---|---|---|
