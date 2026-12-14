@@ -140,6 +140,14 @@ class TestRules(Base):
         with self.assertRaises(RuleViolation): self.ok("Knocklane live hai")
         self.ok("Knocklane: Coming soon")
 
+    def test_rejects_unsafe_claims(self):
+        for bad in ("Free trial milega", "Sabse sasta setup", "Trusted by 50 owners", "Zero no-shows"):
+            with self.assertRaises(RuleViolation): self.ok(bad)
+
+    def test_rejects_competitor_names_and_live_knocklane(self):
+        for bad in ("Petpooja se better", "Zomato commission kyun", "Knocklane is live. Coming soon"):
+            with self.assertRaises(RuleViolation): self.ok(bad)
+
     def test_client_names_blocked(self):
         with self.assertRaises(RuleViolation): self.ok("Dui Kanya ne use kiya")
 

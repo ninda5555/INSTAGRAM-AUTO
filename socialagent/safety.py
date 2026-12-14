@@ -8,6 +8,11 @@ SPECS = {  # platform: (max_seconds, max_mb, aspect w/h)
 }
 
 
+COMPETITORS = ("petpooja", "syspedia", "thenoqueue", "tablino", "aisensy", "wati", "intellibook", "interakt", "mybillbook",
+               "vyapar", "khatabook", "zylu", "zoho bookings", "gohighlevel", "digital rosogulla", "marko & brando",
+               "digital spice up", "chowdhury international", "zomato", "swiggy")
+
+
 class RuleViolation(Exception):
     pass
 
@@ -25,6 +30,13 @@ def check_caption(caption, hashtags, cfg=None):
         raise RuleViolation("no prices, offers or 10x claims")
     if "knocklane" in low and "coming soon" not in low:
         raise RuleViolation("Knocklane must be marked 'Coming soon'")
+    if re.search(r"sabse sasta|cheapest|free trial|guarantee|already used by|trusted by|doubl(e|ing) (your|the) |zero no-?shows?", low):
+        raise RuleViolation("unsafe claim (price/trial/guarantee/social-proof): ask the owner first")
+    if "knocklane" in low and re.search(r"\blive\b", low):
+        raise RuleViolation("Knocklane is not live: say Coming soon")
+    for name in COMPETITORS:
+        if re.search(rf"\b{name}\b", low):
+            raise RuleViolation(f"never name competitors ({name})")
     for name in ("dui kanya", "the lay lawn"):
         if name in low:
             raise RuleViolation("client names need written permission")
