@@ -1,0 +1,18 @@
+{
+  "title": "Menu reprint: QR menu ek baar update",
+  "voice": "hm_omega", "lang": "hi",
+  "hook": "MENU REPRINT PE KITNA KHARCHA?",
+  "caption": "Menu reprint pe kitna kharcha kiya is saal? Rate badla, dish khatam hui, phir naya menu chhapwao. QR menu mein ek baar update, aur har table pe naya menu. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nFree demo ke liye WhatsApp karo: 99031 33664",
+  "hashtags": ["#kolkata", "#restaurantowner", "#qrmenu", "#restaurantbusiness", "#laynorthstudios"],
+  "beats": [
+    {"fx": "spotlight", "text": "मेन्यू रीप्रिंट पर इस साल कितना खर्चा किया?", "cap": "MENU REPRINT PE KITNA KHARCHA?", "hl": ["kharcha"], "sub": "Menu reprint pe kitna kharcha kiya is saal?", "min_dur": 2.8},
+    {"fx": "text", "text": "रेट बदला? फिर से छपवाओ।", "cap": "RATE BADLA? PHIR CHHAPWAO.", "sub": "Rate badla? Phir se chhapwao.", "min_dur": 2.2},
+    {"fx": "chat", "text": "मेन्यू में है, पर प्लेट में नहीं।", "cap": "MENU MEIN HAI, PLATE MEIN NAHI", "sub": "Menu mein hai, par plate mein nahi.", "min_dur": 3.0,
+     "bubbles": [{"side": "in", "text": "Biryani hai aaj?"}, {"side": "out", "text": "Sorry, khatam ho gayi."}, {"side": "in", "text": "Menu mein toh hai!"}]},
+    {"fx": "box", "text": "क्यू आर मेन्यू। एक बार अपडेट, सब जगह बदल जाता है।", "cap": "EK BAAR UPDATE. SAB JAGAH.", "sub": "QR menu. Ek baar update, sab jagah badal jaata hai.", "min_dur": 3.0},
+    {"fx": "checklist", "text": "रेट बदलो, डिश हटाओ, नया आइटम जोड़ो। बिना प्रिंटिंग।", "cap": "BINA PRINTING", "sub": "Rate badlo, dish hatao, naya item jodo. Bina printing.", "min_dur": 3.4,
+     "items": ["Rate badlo", "Dish hatao", "Naya item jodo"]},
+    {"fx": "text", "text": "हम बनाते हैं। आप चलाते हो।", "cap": "HUM BANATE HAIN. AAP CHALATE HO.", "accent": true, "sub": "Hum banate hain. Aap chalate ho.", "min_dur": 2.4},
+    {"fx": "cta", "text": "फ्री डेमो के लिए व्हाट्सऐप करो।", "cap": "FREE DEMO", "sub": "Free demo ke liye WhatsApp karo.", "min_dur": 2.6}
+  ]
+}
