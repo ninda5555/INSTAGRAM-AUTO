@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__brightbean__social_submit_post",
+      "mcp__brightbean__social_schedule_post",
+      "mcp__brightbean__social_publish_now",
+      "mcp__brightbean__social_withdraw_post",
+      "mcp__brightbean__social_cancel_post",
+      "mcp__brightbean__inbox_reply",
+      "mcp__brightbean__conversation_send"
+    ]
+  }
+}
