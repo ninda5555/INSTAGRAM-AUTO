@@ -1,0 +1,12 @@
+# Laynorth Studios brand voice (rebuilt from MASTER_HANDOFF.md; replace with your full brief when you can)
+- Hinglish in Roman script on screen. Never Devanagari on screen. Bengali (Roman) about 1 post in 4.
+- Hindi voice (Kokoro hm_omega) reads Devanagari `text`; on-screen captions use the Roman `cap` field.
+- Audience: owner-run restaurants/cafes (60%), salons/gyms/clinics/coaching (40%), Kolkata + Nadia.
+- Sell only what is true today: websites, QR table ordering, own food-ordering app, Meta Ads, Google Ads, automation.
+- Knocklane (WhatsApp AI front desk) is ALWAYS "Coming soon".
+- No prices, no offers, no invented numbers, no "10x sales".
+- Never name or mock competitors. Never name clients (Dui Kanya, The Lay Lawn) without written permission.
+- Every post ends with: Free demo ke liye WhatsApp karo: 99031 33664
+- Max 5 hashtags. Look: near-black #101114, white text, one accent #FFD400.
+- AI label: caption includes "Voice: AI generated." and the Instagram AI label is on.
+- Hook in first 2 seconds. Readable captions always on. No watermarks. Only music/footage we may use.

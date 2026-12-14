@@ -1,0 +1,21 @@
+{
+  "title": "WhatsApp chat demo (restaurants)",
+  "voice": "hm_omega", "lang": "hi",
+  "hook": "BHAIYA, MENU BHEJO",
+  "caption": "Din mein kitni baar menu, daam aur address bhejte ho? Ab ek link bhejo, order seedha admin page par. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nSample data used in the demo.\nFree demo ke liye WhatsApp karo: 99031 33664",
+  "hashtags": ["#kolkata", "#restaurantowner", "#qrmenu", "#foodbusiness", "#laynorthstudios"],
+  "beats": [
+    {"fx": "chat", "text": "भैया मेन्यू भेजो। आज खुले हो?", "cap": "BHAIYA, MENU BHEJO", "min_dur": 2.6,
+     "bubbles": [{"side": "in", "text": "Bhaiya menu bhejo"}, {"side": "in", "text": "Aaj open hai?"}, {"side": "in", "text": "Menu bhejo na"}, {"side": "in", "text": "Hello??"}]},
+    {"fx": "chat", "text": "फोटो भेजो, फिर दाम बताओ, फिर पता।", "cap": "PHOTO. DAAM. ADDRESS.", "min_dur": 3.0,
+     "bubbles": [{"side": "out", "text": "[menu photo]"}, {"side": "in", "text": "Roll ka daam?"}, {"side": "in", "text": "Address kya hai?"}]},
+    {"fx": "box", "text": "आधा घंटा, बस एक ऑर्डर।", "cap": "AADHA GHANTA = 1 ORDER", "min_dur": 2.4},
+    {"fx": "chat", "text": "अब एक लिंक भेजो।", "cap": "BAS EK LINK", "min_dur": 2.6,
+     "bubbles": [{"side": "out", "text": "Ab ek link bhejo.", "link": true}]},
+    {"fx": "checklist", "text": "मेन्यू, दाम, ऑर्डर, पता, सब एक जगह।", "cap": "SAB EK JAGAH", "min_dur": 3.2,
+     "items": ["Menu", "Daam", "Order", "Address"]},
+    {"fx": "notify", "text": "ऑर्डर सीधा आपके एडमिन पेज पर।", "cap": "ORDER SEEDHA ADMIN PAGE", "min_dur": 2.8},
+    {"fx": "text", "text": "हम बनाते हैं। आप चलाते हो।", "cap": "HUM BANATE HAIN. AAP CHALATE HO.", "accent": true, "min_dur": 2.4},
+    {"fx": "cta", "text": "फ्री डेमो के लिए व्हाट्सऐप करो।", "cap": "FREE DEMO", "sub": "99031 33664", "min_dur": 2.6}
+  ]
+}
