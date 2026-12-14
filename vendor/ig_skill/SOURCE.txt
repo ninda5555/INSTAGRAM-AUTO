@@ -1,0 +1,2 @@
+Source: https://github.com/Jakeschincariol/instagram-agent-skill @ d03c56b (MIT). Copied unchanged; 4 of 13 skills.
+No network or subprocess calls (checked). Hook scorer is English-only: Hinglish hooks score low, do not block on it.
