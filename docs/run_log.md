@@ -7,3 +7,4 @@
 - Rendered reels/2026-12-19-neon-qr-rush-hour.json (24.0 s, neon scene-card style, subtitles, specs OK, ~-15 LUFS).
 - BrightBean DRAFT 4e6fdd05-eb27-4cb2-b8e7-6eaad752abfd (media ce8d3573-378e-4c50-86fc-f5aba1b94314), proposed Sat 19 Dec 2026 20:30 IST. NOT posted, waiting for owner "approve".
 - Tests: 35 OK (neon safe-zone test added).
+- 2026-12-14 owner typed "approve" for draft 4e6fdd05 (neon QR rush hour). SCHEDULED in BrightBean for Sat 19 Dec 2026 20:30 IST (the time shown on the approval card). Not yet published.
