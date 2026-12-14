@@ -1,6 +1,6 @@
 """Free reel maker: Pillow frames + Kokoro voice + synthesized music + ffmpeg. 1080x1920, 30fps.
 Original effects: chat bubbles, checklist ticks, headline box, order notification."""
-import json, math, subprocess, wave
+import json, math, re, subprocess, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -8,6 +8,8 @@ from .config import ROOT
 
 W, H, FPS, SR = 1080, 1920, 30, 24000
 BG, FG, ACC, GREY = (16, 17, 20), (255, 255, 255), (255, 212, 0), (44, 46, 52)
+SAFE = (60, 250, 1020, 1500)  # x0, y0, x1, y1: Instagram UI covers the top ~250px and bottom ~420px
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 _fc = {}
 
@@ -51,7 +53,7 @@ def fx_chat(d, b, t, dur):
         f = font(52); lines = wrap(d, bub["text"], f, 640)
         bw = max(d.textlength(l, font=f) for l in lines) + 70; bh = len(lines) * 64 + 44
         out = bub.get("side") == "out"
-        x = W - 70 - bw if out else 70
+        x = W - 90 - bw if out else 70
         yy = y + int((1 - p) * 50)
         col = (37, 211, 102) if out else GREY
         d.rounded_rectangle([x, yy, x + bw, yy + bh], 36, fill=tuple(int(c * p + BG[i] * (1 - p)) for i, c in enumerate(col)))
@@ -63,7 +65,7 @@ def fx_chat(d, b, t, dur):
             d.text((x + 40, yy + bh + 74), "laynorth order link", font=font(30), fill=(90, 90, 90))
             bh += 130
         y += bh + 28
-    centered(d, b["cap"], 1500, 92, ACC, alpha=ease(t / 0.3))
+    centered(d, b["cap"], 950, 92, ACC, alpha=ease(t / 0.3))
 
 
 def fx_box(d, b, t, dur):
@@ -75,7 +77,7 @@ def fx_box(d, b, t, dur):
 
 
 def fx_checklist(d, b, t, dur):
-    items = b["items"]; y = 480
+    items = b["items"]; y = 380
     for i, it in enumerate(items):
         t0 = 0.2 + i * min(0.5, (dur - 0.8) / max(len(items), 1)); p = ease((t - t0) / 0.25)
         d.rounded_rectangle([120, y, 200, y + 80], 18, outline=FG, width=5)
@@ -83,18 +85,18 @@ def fx_checklist(d, b, t, dur):
             q = [(138, y + 42), (155, y + 60), (186, y + 20)]
             d.line(q[:2] if p < 0.5 else q, fill=ACC, width=12)
         d.text((240, y + 6), it, font=font(70), fill=(FG if p > 0 else (110, 110, 110))); y += 150
-    centered(d, b["cap"], 1300, 92, ACC, alpha=ease(t / 0.3))
+    centered(d, b["cap"], 1020, 92, ACC, alpha=ease(t / 0.3))
 
 
 def fx_notify(d, b, t, dur):
-    p = ease(t / 0.35); y = 520 - int((1 - p) * 300)
+    p = ease(t / 0.35); y = 360 - int((1 - p) * 120)
     d.rounded_rectangle([80, y, W - 80, y + 480], 44, fill=(34, 36, 42))
     d.rounded_rectangle([120, y + 40, 200, y + 120], 18, fill=ACC)
     d.text((225, y + 48), "New order", font=font(54), fill=FG); d.text((225, y + 112), "just now", font=font(34), fill=(150, 150, 150))
     for k, l in enumerate(b.get("lines", ["Table 4 | 2 x Chicken Roll", "Paid online | Ready in 15 min"])):
         d.text((120, y + 190 + k * 70), l, font=font(46), fill=FG)
     d.text((120, y + 400), "Sample data", font=font(34), fill=ACC)
-    centered(d, b["cap"], 1300, 92, ACC, alpha=ease((t - 0.2) / 0.3))
+    centered(d, b["cap"], 900, 92, ACC, alpha=ease((t - 0.2) / 0.3))
 
 
 def fx_cta(d, b, t, dur):
@@ -102,7 +104,56 @@ def fx_cta(d, b, t, dur):
     centered(d, b.get("sub", "WhatsApp: 99031 33664"), 950, 80, FG, alpha=p)
 
 
-FX = {"text": fx_text, "chat": fx_chat, "box": fx_box, "checklist": fx_checklist, "notify": fx_notify, "cta": fx_cta}
+def fx_timeline(d, b, t, dur):
+    items = b["items"]; n = len(items); y0 = 380; step = 150
+    prog = min(1.0, max(0.0, (t - 0.2) / max(0.5, dur - 1.0)))
+    d.line([(170, y0 + 22), (170, y0 + 22 + int((n - 1) * step * prog))], fill=ACC, width=8)
+    d.line([(170, y0 + 22 + int((n - 1) * step * prog)), (170, y0 + 22 + (n - 1) * step)], fill=(70, 72, 80), width=8)
+    for i, it in enumerate(items):
+        on = prog >= i / max(n - 1, 1) - 1e-6; y = y0 + i * step
+        d.ellipse([148, y, 192, y + 44], fill=ACC if on else BG, outline=ACC if on else (110, 110, 110), width=6)
+        d.text((240, y - 8), it, font=font(64), fill=FG if on else (110, 110, 110))
+    centered(d, b["cap"], 1020, 92, ACC, alpha=ease(t / 0.3))
+
+
+def fx_stat(d, b, t, dur):
+    # A stat card must be labelled sample data (or carry a number the owner confirmed): no invented numbers.
+    if not (b.get("sample") or b.get("confirmed")):
+        raise ValueError("stat beat needs sample=true or confirmed=true")
+    p = ease(t / 0.3); st = b["stat"]
+    d.rounded_rectangle([140, 400, 940, 820], 44, fill=(38, 40, 48), outline=(90, 92, 100), width=3)
+    f = font(180); d.text(((W - d.textlength(st["value"], font=f)) / 2, 440), st["value"], font=f, fill=tuple(int(c * p + BG[i] * (1 - p)) for i, c in enumerate(ACC)))
+    f2 = font(56); d.text(((W - d.textlength(st["label"], font=f2)) / 2, 670), st["label"], font=f2, fill=FG)
+    if b.get("sample"): d.text((190, 760), "Sample data", font=font(34), fill=ACC)
+    centered(d, b["cap"], 900, 92, ACC, alpha=ease((t - 0.2) / 0.3))
+
+
+def fx_spotlight(d, b, t, dur):
+    p = ease(t / 0.3); hl = {w.lower().strip(".,!?") for w in b.get("hl", [])}; f = font(104); y = 640
+    lines = wrap(d, b["cap"], f, 880)
+    for ln in lines:
+        x = (W - d.textlength(ln, font=f)) / 2
+        for w in ln.split():
+            on = w.lower().strip(".,!?") in hl
+            col = ACC if on else (95, 97, 105)
+            d.text((x, y), w, font=f, fill=tuple(int(c * p + BG[i] * (1 - p)) for i, c in enumerate(col)))
+            if on: d.rectangle([x, y + 112, x + d.textlength(w, font=f), y + 122], fill=ACC)
+            x += d.textlength(w + " ", font=f)
+        y += 130
+
+
+def draw_sub(d, text):
+    f = font(54); lines = wrap(d, text, f, 820); h = len(lines) * 68 + 36; bottom = 1470
+    w = max(d.textlength(l, font=f) for l in lines) + 60; x0 = (W - w) / 2
+    d.rounded_rectangle([x0, bottom - h, x0 + w, bottom], 28, fill=(30, 32, 38))
+    for k, l in enumerate(lines): d.text(((W - d.textlength(l, font=f)) / 2, bottom - h + 20 + k * 68), l, font=f, fill=FG)
+
+
+def draw_beat(d, b, t, dur):
+    FX[b.get("fx", "text")](d, b, t, dur)
+    if b.get("sub"): draw_sub(d, b["sub"])
+
+FX = {"timeline": fx_timeline, "stat": fx_stat, "spotlight": fx_spotlight, "text": fx_text, "chat": fx_chat, "box": fx_box, "checklist": fx_checklist, "notify": fx_notify, "cta": fx_cta}
 
 
 # ---------- audio ----------
@@ -132,6 +183,9 @@ def render(spec_path, kokoro=None):
     if kokoro is None:
         from kokoro_onnx import Kokoro
         kokoro = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
+    for b in spec["beats"]:
+        onscreen = json.dumps([b.get(k) for k in ("cap", "sub", "items", "bubbles", "lines", "stat", "hl", "sub")], ensure_ascii=False)
+        if DEVANAGARI.search(onscreen): raise ValueError(f"Devanagari on screen in beat {b.get('cap')!r}: use Roman Hinglish")
     voice, lang = spec.get("voice", "hm_omega"), spec.get("lang", "hi")
     beats, t = [], 0.0
     for b in spec["beats"]:
@@ -154,9 +208,9 @@ def render(spec_path, kokoro=None):
     for fr in range(int(total * FPS)):
         tt = fr / FPS; img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
         for b, _, t0, dur in beats:
-            if t0 <= tt < t0 + dur: FX[b.get("fx", "text")](d, b, tt - t0, dur); break
+            if t0 <= tt < t0 + dur: draw_beat(d, b, tt - t0, dur); break
         d.rectangle([0, H - 14, int(W * tt / total), H], fill=ACC)  # progress bar
-        d.text((60, 90), "@laynorthstudios", font=font(40), fill=(150, 150, 150))
+        d.text((70, 265), "@laynorthstudios", font=font(40), fill=(150, 150, 150))
         ff.stdin.write(img.tobytes())
     ff.stdin.close(); ff.wait()
     return mp4, total
