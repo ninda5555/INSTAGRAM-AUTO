@@ -1,0 +1,60 @@
+{
+ "title": "Festival rush prep: 3 cheez",
+ "voice": "hm_omega",
+ "lang": "hi",
+ "hook": "FESTIVAL RUSH, 3 CHEEZ",
+ "caption": "Festival mein log pehle online dhoondte hain. Teen cheez ready rakho: Google pe sahi timing, WhatsApp pe menu link, aur order ka ek aasaan rasta. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nFree demo ke liye WhatsApp karo: 99031 33664",
+ "hashtags": [
+  "#kolkata",
+  "#restaurantowner",
+  "#qrmenu",
+  "#restaurantbusiness",
+  "#laynorthstudios"
+ ],
+ "beats": [
+  {
+   "fx": "spotlight",
+   "text": "त्योहार में लोग पहले ऑनलाइन ढूँढते हैं।",
+   "cap": "LOG PEHLE ONLINE DHOONDTE HAIN",
+   "hl": [
+    "online"
+   ],
+   "sub": "Festival mein log pehle online dhoondte hain.",
+   "min_dur": 3.0
+  },
+  {
+   "fx": "timeline",
+   "text": "गूगल पर सही टाइमिंग। व्हाट्सऐप पर मेन्यू लिंक। ऑर्डर का एक आसान रास्ता।",
+   "cap": "3 CHEEZ READY",
+   "sub": "Google timing. WhatsApp menu link. Order ka ek rasta.",
+   "min_dur": 5.4,
+   "items": [
+    "Google pe timing",
+    "WhatsApp menu link",
+    "Order ka ek rasta"
+   ]
+  },
+  {
+   "fx": "box",
+   "text": "तीनों चीज़ें एक वेबसाइट और क्यू आर मेन्यू से हो जाती हैं।",
+   "cap": "EK WEBSITE, EK QR MENU",
+   "sub": "Teenon cheez ek website aur QR menu se ho jaati hain.",
+   "min_dur": 3.4
+  },
+  {
+   "fx": "text",
+   "text": "हम बनाते हैं। आप चलाते हो।",
+   "cap": "HUM BANATE HAIN. AAP CHALATE HO.",
+   "accent": true,
+   "sub": "Hum banate hain. Aap chalate ho.",
+   "min_dur": 2.4
+  },
+  {
+   "fx": "cta",
+   "text": "फ्री डेमो के लिए व्हाट्सऐप करो।",
+   "cap": "FREE DEMO",
+   "sub": "Free demo ke liye WhatsApp karo.",
+   "min_dur": 2.6
+  }
+ ]
+}

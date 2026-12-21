@@ -9,3 +9,10 @@
 - Tests: 35 OK (neon safe-zone test added).
 - 2026-12-14 owner typed "approve" for draft 4e6fdd05 (neon QR rush hour). SCHEDULED in BrightBean for Sat 19 Dec 2026 20:30 IST (the time shown on the approval card). Not yet published.
 - 2026-12-14 owner said "now": social_publish_now called once for 4e6fdd05 (was scheduled for 19 Dec). Status "publishing" at last check; Instagram media_count still 1. Do NOT call publish again; re-check status.
+
+## 2026-12-21 weekly run (/weekly-reels)
+- Neon QR reel 4e6fdd05 confirmed PUBLISHED 14 Dec 21:30 UTC (https://www.instagram.com/reel/Dg8bGqFzhe_/).
+- 5 reels rendered (specs OK, -14.9 to -15.3 LUFS, 18.6 to 23.0 s, safe zone, subtitles). QA round 1 fixed clipped checklist/timeline text and caption/subtitle collisions; round 2 passed.
+- BrightBean DRAFTS (no delivery, none scheduled/posted): 57cc27f1 (Mon 21), 5225bab1 (Tue 22), 132ba53f (Thu 24), d6072272 (Fri 25), 32350d29 (Sat 26), all 20:30 IST.
+- Older unposted drafts still waiting: f84dc6a7, ee291538, 5701e3dd (past dates), test draft 0763297d.
+- Review: docs/weekly_review.md.

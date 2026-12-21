@@ -1,0 +1,124 @@
+{
+ "title": "Missed call = missed customer",
+ "style": "neon",
+ "voice": "hm_omega",
+ "lang": "hi",
+ "hook": "MISSED CALL, MISSED CUSTOMER",
+ "caption": "Kaam mein the, call miss ho gaya. Customer ne dusre ko call kar diya. Website pe booking chat, Meta Ads ka enquiry seedha WhatsApp pe. Aur Knocklane: coming soon. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nSample data used in the demo.\nFree demo ke liye WhatsApp karo: 99031 33664",
+ "hashtags": [
+  "#kolkata",
+  "#salonowner",
+  "#smallbusiness",
+  "#whatsappbusiness",
+  "#laynorthstudios"
+ ],
+ "beats": [
+  {
+   "scene": "MISSED CALL",
+   "theme": [
+    255,
+    64,
+    110
+   ],
+   "kind": "notify",
+   "heading": "CALL MISS HO GAYI?",
+   "min_dur": 6.0,
+   "text": "आप काम में थे। कॉल मिस हो गई। कस्टमर ने किसी और को फ़ोन कर दिया।",
+   "sub": "Aap kaam mein the. Call miss ho gayi. Customer ne kisi aur ko phone kar diya.",
+   "cards": [
+    {
+     "pill": "Missed call  4:12 PM",
+     "big": "Booking poochni thi",
+     "small": "Aap busy the"
+    },
+    {
+     "pill": "Customer",
+     "big": "Dusre ko call kiya",
+     "small": "Sample screen"
+    }
+   ],
+   "warn": true
+  },
+  {
+   "scene": "WHATSAPP PE ENQUIRY",
+   "theme": [
+    0,
+    224,
+    255
+   ],
+   "kind": "flow",
+   "heading": "Enquiry ruke nahi",
+   "min_dur": 6.0,
+   "text": "वेबसाइट पर बुकिंग चैट। विज्ञापन से इंक्वायरी सीधा व्हाट्सऐप पर।",
+   "sub": "Website pe booking chat. Ad se enquiry seedha WhatsApp pe.",
+   "nodes": [
+    "Enquiry aayi",
+    "WhatsApp pe msg",
+    "Aapko pata"
+   ],
+   "bar": "ENQUIRY FLOW (SAMPLE)"
+  },
+  {
+   "scene": "KNOCKLANE",
+   "theme": [
+    255,
+    184,
+    0
+   ],
+   "kind": "stack",
+   "heading": "Coming soon",
+   "min_dur": 6.0,
+   "text": "नॉकलेन आ रहा है। सैलून, जिम और क्लिनिक के लिए। अभी वेटलिस्ट।",
+   "sub": "Knocklane coming soon. Salon, gym aur clinic ke liye. Abhi waitlist.",
+   "items": [
+    [
+     "Website",
+     "Booking chat ke saath"
+    ],
+    [
+     "Meta Ads",
+     "Enquiry seedha WhatsApp"
+    ],
+    [
+     "Knocklane",
+     "Coming soon (waitlist)"
+    ],
+    [
+     "Setup",
+     "Hum karte hain"
+    ]
+   ]
+  },
+  {
+   "scene": "HUM BANATE HAIN",
+   "theme": [
+    160,
+    90,
+    255
+   ],
+   "kind": "stack",
+   "heading": "Aap chalate ho",
+   "min_dur": 5.0,
+   "text": "हम बनाते हैं। आप चलाते हो। फ्री डेमो के लिए व्हाट्सऐप करो।",
+   "sub": "Hum banate hain. Aap chalate ho. Free demo ke liye WhatsApp karo.",
+   "items": [
+    [
+     "Website",
+     "Fast, mobile-first"
+    ],
+    [
+     "WhatsApp",
+     "Seedha enquiry"
+    ],
+    [
+     "Automation",
+     "Kaam halka"
+    ],
+    [
+     "Free demo",
+     "WhatsApp karo"
+    ]
+   ]
+  }
+ ]
+}

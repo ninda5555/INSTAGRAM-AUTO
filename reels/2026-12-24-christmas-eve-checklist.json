@@ -1,0 +1,61 @@
+{
+ "title": "Christmas Eve peak hour checklist",
+ "voice": "hm_omega",
+ "lang": "hi",
+ "hook": "CHRISTMAS EVE SE PEHLE 3 CHEEZ",
+ "caption": "Christmas Eve ki bheed se pehle teen kaam kar lo. Menu update, QR har table pe, aur staff ko ek baar samjhao. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nFree demo ke liye WhatsApp karo: 99031 33664",
+ "hashtags": [
+  "#kolkata",
+  "#restaurantowner",
+  "#qrmenu",
+  "#restaurantbusiness",
+  "#laynorthstudios"
+ ],
+ "beats": [
+  {
+   "fx": "spotlight",
+   "text": "क्रिसमस ईव से पहले तीन काम।",
+   "cap": "CHRISTMAS EVE SE PEHLE 3 KAAM",
+   "hl": [
+    "3",
+    "kaam"
+   ],
+   "sub": "Christmas Eve se pehle teen kaam.",
+   "min_dur": 2.6
+  },
+  {
+   "fx": "checklist",
+   "text": "मेन्यू अपडेट करो। क्यू आर हर टेबल पर लगाओ। स्टाफ को एक बार समझाओ।",
+   "cap": "CHECKLIST",
+   "sub": "Menu update. QR har table pe. Staff ko samjhao.",
+   "min_dur": 5.0,
+   "items": [
+    "Menu update karo",
+    "QR har table pe",
+    "Staff ko samjhao"
+   ]
+  },
+  {
+   "fx": "text",
+   "text": "भीड़ आए तो चेहरे पर मुस्कान, दिमाग पर बोझ नहीं।",
+   "cap": "BHEED AAYE, TENSION NAHI",
+   "sub": "Bheed aaye toh chehre pe muskaan, dimaag pe bojh nahi.",
+   "min_dur": 3.0
+  },
+  {
+   "fx": "text",
+   "text": "हम बनाते हैं। आप चलाते हो।",
+   "cap": "HUM BANATE HAIN. AAP CHALATE HO.",
+   "accent": true,
+   "sub": "Hum banate hain. Aap chalate ho.",
+   "min_dur": 2.4
+  },
+  {
+   "fx": "cta",
+   "text": "फ्री डेमो के लिए व्हाट्सऐप करो।",
+   "cap": "FREE DEMO",
+   "sub": "Free demo ke liye WhatsApp karo.",
+   "min_dur": 2.6
+  }
+ ]
+}

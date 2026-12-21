@@ -1,0 +1,80 @@
+{
+ "title": "Christmas rush: waiter vs QR",
+ "voice": "hm_omega",
+ "lang": "hi",
+ "hook": "CHRISTMAS RUSH, WAITER KAHAN?",
+ "caption": "Christmas ki bheed mein har table ko waiter nahi mil paata. Table pe ek QR, customer khud order deta hai, order seedha aapke admin page par. Hum banate hain. Aap chalate ho.\nVoice: AI generated.\nSample data used in the demo.\nFree demo ke liye WhatsApp karo: 99031 33664",
+ "hashtags": [
+  "#kolkata",
+  "#restaurantowner",
+  "#qrmenu",
+  "#restaurantbusiness",
+  "#laynorthstudios"
+ ],
+ "beats": [
+  {
+   "fx": "spotlight",
+   "text": "क्रिसमस की भीड़। वेटर कहाँ है?",
+   "cap": "CHRISTMAS RUSH, WAITER KAHAN?",
+   "hl": [
+    "waiter"
+   ],
+   "sub": "Christmas ki bheed. Waiter kahan hai?",
+   "min_dur": 2.8
+  },
+  {
+   "fx": "chat",
+   "text": "हर टेबल पर वही आवाज़। भैया, ऑर्डर!",
+   "cap": "HAR TABLE PE WAHI AAWAZ",
+   "sub": "Har table pe wahi aawaz. Bhaiya, order!",
+   "min_dur": 3.0,
+   "bubbles": [
+    {
+     "side": "in",
+     "text": "Bhaiya, order lijiye!"
+    },
+    {
+     "side": "in",
+     "text": "Table 6 se bol rahe hain!"
+    },
+    {
+     "side": "out",
+     "text": "Aa raha hoon, ek minute."
+    }
+   ]
+  },
+  {
+   "fx": "box",
+   "text": "टेबल पर एक क्यू आर। कस्टमर खुद स्कैन करके ऑर्डर देता है।",
+   "cap": "SCAN KARO, ORDER DO",
+   "sub": "Table pe ek QR. Customer khud scan karke order deta hai.",
+   "min_dur": 3.2
+  },
+  {
+   "fx": "notify",
+   "text": "ऑर्डर सीधा आपके एडमिन पेज पर।",
+   "cap": "ORDER SEEDHA ADMIN PAGE",
+   "sub": "Order seedha aapke admin page par.",
+   "min_dur": 2.8,
+   "lines": [
+    "Table 6 | 2 x Momo",
+    "Paid online | Ready in 15 min"
+   ]
+  },
+  {
+   "fx": "text",
+   "text": "हम बनाते हैं। आप चलाते हो।",
+   "cap": "HUM BANATE HAIN. AAP CHALATE HO.",
+   "accent": true,
+   "sub": "Hum banate hain. Aap chalate ho.",
+   "min_dur": 2.4
+  },
+  {
+   "fx": "cta",
+   "text": "फ्री डेमो के लिए व्हाट्सऐप करो।",
+   "cap": "FREE DEMO",
+   "sub": "Free demo ke liye WhatsApp karo.",
+   "min_dur": 2.6
+  }
+ ]
+}
